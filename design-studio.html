@@ -1,0 +1,1407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Design your dream home with Mushtar Contracting AI Home Design Studio.">
+<title>AI Home Design Studio | Mushtar Contracting</title>
+
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #c49a45;
+    --gold-dark: #a77c2e;
+    --dark: #171717;
+    --text: #252525;
+    --muted: #777;
+    --light: #f7f8fa;
+    --border: #e9e9e9;
+    --nav-height: 78px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    padding-top: var(--nav-height);
+    font-family: "DM Sans", sans-serif;
+    color: var(--text);
+    background: #f7f8fa;
+    overflow-x: hidden;
+}
+
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+a { text-decoration: none; }
+
+/* HEADER */
+
+.site-nav {
+    min-height: var(--nav-height);
+    padding: 10px 0;
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid rgba(0,0,0,.07);
+    box-shadow: 0 5px 24px rgba(0,0,0,.045);
+    z-index: 1030;
+    backdrop-filter: blur(12px);
+}
+
+.site-nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #171717;
+    font-family: Manrope, sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+}
+
+.brand:hover { color: #171717; }
+
+.brand img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.home-btn {
+    color: #333;
+    background: #fff;
+    border: 1px solid #e7e7e7;
+}
+
+.home-btn:hover {
+    background: #f5f5f5;
+    color: #111;
+}
+
+.back-btn {
+    color: white;
+    background: #171717;
+    border: 1px solid #171717;
+}
+
+.back-btn:hover {
+    background: var(--gold-dark);
+    border-color: var(--gold-dark);
+    color: white;
+}
+
+/* MAIN */
+
+.container-main {
+    width: min(1250px, 92%);
+    margin: auto;
+}
+
+.hero {
+    padding: 43px 0 22px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 12px 0 10px;
+    font: 800 clamp(30px, 5vw, 45px)/1.2 Manrope, sans-serif;
+    letter-spacing: -1.5px;
+    color: #171717;
+}
+
+.hero h1 span { color: var(--gold-dark); }
+
+.hero p {
+    max-width: 660px;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* PROJECT DETAILS */
+
+.project-overview {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 20px 0 34px;
+}
+
+.project-item {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #ececec;
+    border-radius: 11px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.025);
+}
+
+.project-item small {
+    display: block;
+    color: #888;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.project-item strong {
+    display: block;
+    margin-top: 7px;
+    color: #222;
+    font-size: 14px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin: 34px 0 17px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #191919;
+    font: 800 21px Manrope, sans-serif;
+}
+
+.section-heading p {
+    margin: 6px 0 0;
+    color: #888;
+    font-size: 12px;
+}
+
+.section-tag {
+    padding: 7px 11px;
+    border-radius: 5px;
+    color: #89631f;
+    background: #f7eedc;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* WORKSPACE */
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 20px;
+    align-items: start;
+}
+
+.viewer-card,
+.details-card,
+.redesign-card,
+.exterior-card {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 13px;
+    box-shadow: 0 5px 24px rgba(0,0,0,.035);
+    overflow: hidden;
+}
+
+.viewer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.viewer-top strong {
+    color: #222;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.status-pill {
+    padding: 6px 9px;
+    border-radius: 5px;
+    color: #777;
+    background: #f3f3f3;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.status-pill.ready {
+    color: #36744b;
+    background: #eaf5ed;
+}
+
+.preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 410px;
+    padding: 25px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #f4f1e9 0%, #eae7df 60%, #dedbd3 100%);
+}
+
+.preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .22;
+    background-image: linear-gradient(45deg, transparent 49%, #b7b1a5 50%, transparent 51%);
+    background-size: 28px 28px;
+    pointer-events: none;
+}
+
+.preview img {
+    position: relative;
+    z-index: 1;
+    display: none;
+    width: 100%;
+    max-height: 590px;
+    min-height: 350px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.empty-state {
+    position: relative;
+    z-index: 1;
+    max-width: 370px;
+    text-align: center;
+    padding: 25px;
+}
+
+.empty-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    color: var(--gold-dark);
+    background: rgba(196,154,69,.13);
+    font-size: 25px;
+}
+
+.empty-state h3 {
+    margin: 0 0 9px;
+    color: #292929;
+    font: 800 19px Manrope, sans-serif;
+}
+
+.empty-state p {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.loader {
+    position: relative;
+    z-index: 2;
+    display: none;
+    text-align: center;
+    color: #555;
+}
+
+.loader i {
+    color: var(--gold-dark);
+    font-size: 30px;
+    animation: spin 1s linear infinite;
+}
+
+.loader p {
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* FLOOR NAVIGATION */
+
+.floor-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 23px;
+    padding: 17px 15px;
+    border-top: 1px solid #eee;
+}
+
+.arrow-btn {
+    width: 39px;
+    height: 39px;
+    border: 1px solid #e7e7e7;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    transition: .2s;
+}
+
+.arrow-btn:hover:not(:disabled) {
+    color: white;
+    background: #171717;
+}
+
+.arrow-btn:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.floor-label {
+    min-width: 145px;
+    text-align: center;
+    color: #222;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.floor-label small {
+    display: block;
+    margin-top: 4px;
+    color: #888;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.floor-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px 17px;
+    flex-wrap: wrap;
+}
+
+.floor-dot {
+    width: 23px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: #ddd;
+    transition: .2s;
+}
+
+.floor-dot.active { background: var(--gold); }
+
+.viewer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 0 17px 18px;
+}
+
+.action-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.gold-btn {
+    color: #171717;
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.gold-btn:hover {
+    background: #b68a36;
+    border-color: #b68a36;
+}
+
+.light-btn {
+    color: #333;
+    background: white;
+    border-color: #e4e4e4;
+}
+
+.light-btn:hover { background: #f5f5f5; }
+
+.action-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* DETAILS CARD */
+
+.details-card { padding: 21px; }
+
+.details-card h3 {
+    margin: 0 0 7px;
+    font: 800 16px Manrope, sans-serif;
+}
+
+.details-card > p {
+    margin: 0 0 16px;
+    color: #888;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 11px;
+}
+
+.detail-row span { color: #888; }
+.detail-row strong {
+    color: #292929;
+    text-align: right;
+    font-weight: 800;
+}
+
+.room-list {
+    margin-top: 14px;
+    padding: 13px;
+    background: #f8f8f8;
+    border-radius: 8px;
+}
+
+.room-list strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+}
+
+.room-list div {
+    color: #777;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.generate-btn {
+    width: 100%;
+    margin-top: 17px;
+    padding: 14px 10px;
+    font-size: 12px;
+}
+
+.status-message {
+    min-height: 25px;
+    margin-top: 12px;
+    color: #777;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* REDESIGN */
+
+.redesign-card {
+    margin: 34px 0;
+    padding: 23px;
+}
+
+.redesign-card h2 {
+    margin: 0;
+    font: 800 20px Manrope, sans-serif;
+}
+
+.redesign-card h2 i { color: var(--gold-dark); }
+
+.redesign-card > p {
+    margin: 8px 0 15px;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+textarea {
+    width: 100%;
+    min-height: 112px;
+    padding: 14px;
+    resize: vertical;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    outline: none;
+    background: #fafafa;
+    color: #222;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+textarea:focus {
+    border-color: var(--gold);
+    background: white;
+}
+
+.redesign-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.redesign-bottom small {
+    color: #888;
+    font-size: 10px;
+}
+
+/* EXTERIOR */
+
+.exterior-card { margin-bottom: 45px; }
+
+.exterior-preview {
+    min-height: 285px;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #eeeae2, #dedbd3);
+}
+
+.exterior-preview img {
+    display: none;
+    width: 100%;
+    max-height: 550px;
+    object-fit: contain;
+}
+
+.exterior-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 21px;
+}
+
+.exterior-info h3 {
+    margin: 0;
+    font: 800 16px Manrope, sans-serif;
+}
+
+.exterior-info p {
+    margin: 6px 0 0;
+    color: #888;
+    font-size: 11px;
+}
+
+footer {
+    padding: 22px 5%;
+    border-top: 1px solid #e9e9e9;
+    background: white;
+    color: #888;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .workspace { grid-template-columns: 1fr; }
+    .details-card { order: -1; }
+    .project-overview { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media(max-width: 600px) {
+    :root { --nav-height: 69px; }
+
+    .site-nav { padding: 8px 0; }
+    .brand { font-size: 15px; gap: 8px; }
+    .brand img { width: 38px; height: 38px; }
+
+    .header-btn {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .container-main { width: 92%; }
+    .hero { padding-top: 30px; }
+    .hero h1 { letter-spacing: -1px; }
+
+    .project-overview {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .project-item { padding: 13px; }
+    .section-heading h2 { font-size: 18px; }
+    .preview { min-height: 290px; padding: 12px; }
+    .preview img { min-height: 260px; }
+    .viewer-actions .action-btn { flex: 1; }
+    .redesign-card { padding: 17px; }
+    .exterior-preview { min-height: 220px; }
+    .exterior-info { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<nav class="navbar fixed-top site-nav">
+    <div class="container">
+        <a class="brand" href="index.html">
+            <img src="logo.jpg" alt="Mushtar Contracting Logo">
+            <span>Mushtar Contracting</span>
+        </a>
+
+        <div class="header-actions">
+            <a class="header-btn home-btn" href="index.html">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a class="header-btn back-btn" href="estimate.html">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="container-main">
+
+    <!-- INTRO -->
+    <section class="hero">
+        <div class="eyebrow">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            AI POWERED HOME DESIGN STUDIO
+        </div>
+
+        <h1>Design Beyond <span>Imagination.</span></h1>
+
+        <p>
+            Your project details are ready. Explore an intelligently designed
+            home, view every floor, refine individual spaces and create an
+            exterior that belongs to your complete design.
+        </p>
+    </section>
+
+    <!-- PROJECT OVERVIEW -->
+    <section class="project-overview">
+        <div class="project-item">
+            <small>Plot Size</small>
+            <strong id="plotValue">--</strong>
+        </div>
+        <div class="project-item">
+            <small>Total Floors</small>
+            <strong id="floorValue">--</strong>
+        </div>
+        <div class="project-item">
+            <small>Construction</small>
+            <strong id="typeValue">--</strong>
+        </div>
+        <div class="project-item">
+            <small>Finishing</small>
+            <strong id="finishValue">--</strong>
+        </div>
+        <div class="project-item">
+            <small>Covered Area</small>
+            <strong id="areaValue">--</strong>
+        </div>
+    </section>
+
+    <!-- DESIGN WORKSPACE -->
+    <div class="section-heading">
+        <div>
+            <h2>Home Design Workspace</h2>
+            <p>Navigate between floors and explore your design.</p>
+        </div>
+        <span class="section-tag">DESIGN STUDIO</span>
+    </div>
+
+    <section class="workspace">
+
+        <div class="viewer-card">
+
+            <div class="viewer-top">
+                <strong id="viewTitle">Ground Floor Design</strong>
+                <span class="status-pill" id="designStatus">NOT GENERATED</span>
+            </div>
+
+            <div class="preview">
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                    <h3>Your Home Starts Here</h3>
+                    <p>
+                        Generate your complete home design. AI will use your
+                        selected project requirements to plan every floor
+                        and create a consistent architectural concept.
+                    </p>
+                </div>
+
+                <div class="loader" id="floorLoader">
+                    <i class="fa-solid fa-circle-notch"></i>
+                    <p>Preparing your floor design...</p>
+                </div>
+
+                <img id="floorImage" alt="Home floor design">
+            </div>
+
+            <div class="floor-navigation">
+                <button class="arrow-btn" id="previousFloor" aria-label="Previous floor">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="floor-label">
+                    <span id="floorName">Ground Floor</span>
+                    <small id="floorCounter">Floor 1 of 1</small>
+                </div>
+
+                <button class="arrow-btn" id="nextFloor" aria-label="Next floor">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="floor-dots" id="floorDots"></div>
+
+            <div class="viewer-actions">
+                <button class="action-btn gold-btn" id="regenerateFloor">
+                    <i class="fa-solid fa-rotate"></i>
+                    Regenerate This Floor
+                </button>
+
+                <button class="action-btn light-btn" id="approveFloor">
+                    <i class="fa-solid fa-check"></i>
+                    Approve Floor
+                </button>
+            </div>
+        </div>
+
+        <!-- PROJECT DETAILS -->
+        <aside class="details-card">
+            <h3>Your Project</h3>
+            <p>These details are transferred directly from your estimate.</p>
+
+            <div class="detail-row">
+                <span>Plot Size</span>
+                <strong id="sidePlot">--</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Total Floors</span>
+                <strong id="sideFloors">--</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Rooms Selected</span>
+                <strong id="sideRooms">--</strong>
+            </div>
+
+            <div class="detail-row">
+                <span>Covered Area</span>
+                <strong id="sideArea">--</strong>
+            </div>
+
+            <div class="room-list">
+                <strong>Selected Spaces</strong>
+                <div id="roomDetails">No room details available.</div>
+            </div>
+
+            <button class="action-btn gold-btn generate-btn" id="generateHome">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Generate Complete Home
+            </button>
+
+            <div class="status-message" id="mainStatus">
+                Your estimate details have been loaded.
+            </div>
+        </aside>
+
+    </section>
+
+    <!-- REDESIGN -->
+    <section class="redesign-card">
+        <h2>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Redesign Your Home
+        </h2>
+
+        <p>
+            Want to improve something? Describe your idea. AI should consider
+            the existing design, preserve approved areas and make the requested
+            changes intelligently.
+        </p>
+
+        <textarea id="redesignPrompt"
+            placeholder="Example: Make the living room more spacious, use a modern minimalist interior and improve natural lighting. Keep the staircase and existing room arrangement consistent."></textarea>
+
+        <div class="redesign-bottom">
+            <small>Your existing project details will remain part of the redesign.</small>
+
+            <button class="action-btn gold-btn" id="redesignButton">
+                <i class="fa-solid fa-pen-ruler"></i>
+                Redesign Home
+            </button>
+        </div>
+
+        <div class="status-message" id="redesignStatus"></div>
+    </section>
+
+    <!-- EXTERIOR -->
+    <div class="section-heading">
+        <div>
+            <h2>Exterior Architecture</h2>
+            <p>A coordinated front elevation based on your floor designs.</p>
+        </div>
+        <span class="section-tag">EXTERIOR DESIGN</span>
+    </div>
+
+    <section class="exterior-card">
+
+        <div class="exterior-preview">
+
+            <div class="empty-state" id="exteriorEmpty">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <h3>Your Exterior Design</h3>
+                <p>
+                    Your home's front elevation will be created to match
+                    its floor layouts and architectural style.
+                </p>
+            </div>
+
+            <img id="exteriorImage" alt="Home exterior architecture">
+        </div>
+
+        <div class="exterior-info">
+            <div>
+                <h3>Complete Front Elevation</h3>
+                <p>Designed to coordinate with your approved floor layouts.</p>
+            </div>
+
+            <button class="action-btn light-btn" id="regenerateExterior">
+                <i class="fa-solid fa-rotate"></i>
+                Regenerate Exterior
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Mushtar Contracting. All Rights Reserved.
+</footer>
+
+<script>
+/* =========================================
+   PROJECT DATA
+========================================= */
+
+const params = new URLSearchParams(window.location.search);
+
+let project = null;
+
+try {
+    project = JSON.parse(
+        sessionStorage.getItem("mushtarHomeDesignProject")
+    );
+} catch (error) {
+    console.error("Unable to read saved project:", error);
+}
+
+/*
+   Estimate page stores floors as a number:
+   Ground Floor = 1
+   Ground + 1 = 2
+   Ground + 2 = 3
+   Ground + 3 = 4
+   Ground + 4 = 5
+
+   URL fallback is also supported.
+*/
+
+function getFloorCount(value) {
+    if (value === undefined || value === null || value === "") {
+        return 1;
+    }
+
+    const text = String(value).trim().toLowerCase();
+
+    if (text.includes("+")) {
+        const match = text.match(/\+\s*(\d+)/);
+        if (match) return Math.max(1, Number(match[1]) + 1);
+    }
+
+    const number = Number(text);
+
+    if (Number.isFinite(number) && number >= 1) {
+        return Math.floor(number);
+    }
+
+    return 1;
+}
+
+if (!project) {
+    project = {
+        plotSizeSqYards: Number(params.get("plot")) || 0,
+        floors: getFloorCount(params.get("floors")),
+        constructionType: params.get("type") || "",
+        finishing: params.get("finish") || "",
+        coveredAreaSqFt: Number(params.get("area")) || 0,
+        rooms: []
+    };
+}
+
+const totalFloors = getFloorCount(
+    project.floors ?? params.get("floors")
+);
+
+project.floors = totalFloors;
+
+const floorNames = [
+    "Ground Floor",
+    "First Floor",
+    "Second Floor",
+    "Third Floor",
+    "Fourth Floor",
+    "Fifth Floor",
+    "Sixth Floor",
+    "Seventh Floor",
+    "Eighth Floor",
+    "Ninth Floor",
+    "Tenth Floor"
+];
+
+function getFloorName(number) {
+    return floorNames[number - 1] || ("Floor " + number);
+}
+
+function formatNumber(value) {
+    return Number(value || 0).toLocaleString("en-US");
+}
+
+function formatConstruction(value) {
+    const names = {
+        complete: "Complete Construction",
+        grey: "Grey Structure Only"
+    };
+    return names[value] || value || "--";
+}
+
+/* =========================================
+   DISPLAY PROJECT INFORMATION
+========================================= */
+
+const rooms = Array.isArray(project.rooms) ? project.rooms : [];
+
+const totalRooms = rooms.reduce((sum, room) => {
+    return sum + Number(room.quantity || 0);
+}, 0);
+
+document.getElementById("plotValue").textContent =
+    formatNumber(project.plotSizeSqYards) + " Sq. Yards";
+
+document.getElementById("floorValue").textContent =
+    "Ground + " + (totalFloors - 1);
+
+document.getElementById("typeValue").textContent =
+    formatConstruction(project.constructionType);
+
+document.getElementById("finishValue").textContent =
+    project.finishing || "--";
+
+document.getElementById("areaValue").textContent =
+    formatNumber(project.coveredAreaSqFt) + " Sq. Ft.";
+
+document.getElementById("sidePlot").textContent =
+    formatNumber(project.plotSizeSqYards) + " Sq. Yards";
+
+document.getElementById("sideFloors").textContent =
+    totalFloors + " Floors";
+
+document.getElementById("sideRooms").textContent =
+    totalRooms + " Spaces";
+
+document.getElementById("sideArea").textContent =
+    formatNumber(project.coveredAreaSqFt) + " Sq. Ft.";
+
+const roomDetails = document.getElementById("roomDetails");
+
+if (rooms.length) {
+    roomDetails.textContent = rooms.map(room =>
+        `${room.name || room.type}: ${room.quantity}`
+    ).join(" • ");
+}
+
+/* =========================================
+   FLOOR NAVIGATION
+========================================= */
+
+let currentFloor = 1;
+let designs = {};
+let approvedFloors = new Set();
+let exteriorDesign = null;
+
+const floorImage = document.getElementById("floorImage");
+const emptyState = document.getElementById("emptyState");
+const floorLoader = document.getElementById("floorLoader");
+const floorDots = document.getElementById("floorDots");
+
+function createFloorDots() {
+    floorDots.innerHTML = "";
+
+    for (let i = 1; i <= totalFloors; i++) {
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+        dot.className = "floor-dot";
+        dot.title = getFloorName(i);
+        dot.setAttribute("aria-label", getFloorName(i));
+
+        dot.addEventListener("click", () => {
+            currentFloor = i;
+            updateFloor();
+        });
+
+        floorDots.appendChild(dot);
+    }
+}
+
+function updateFloor() {
+    const name = getFloorName(currentFloor);
+
+    document.getElementById("floorName").textContent = name;
+    document.getElementById("floorCounter").textContent =
+        `Floor ${currentFloor} of ${totalFloors}`;
+
+    document.getElementById("viewTitle").textContent =
+        name + " Design";
+
+    const previous = document.getElementById("previousFloor");
+    const next = document.getElementById("nextFloor");
+
+    previous.disabled = currentFloor === 1;
+    next.disabled = currentFloor === totalFloors;
+
+    if (designs[currentFloor]) {
+        floorImage.src = designs[currentFloor];
+        floorImage.style.display = "block";
+        emptyState.style.display = "none";
+
+        const status = document.getElementById("designStatus");
+        status.textContent = approvedFloors.has(currentFloor)
+            ? "APPROVED"
+            : "GENERATED";
+        status.classList.add("ready");
+
+    } else {
+        floorImage.style.display = "none";
+        emptyState.style.display = "block";
+
+        const status = document.getElementById("designStatus");
+        status.textContent = "NOT GENERATED";
+        status.classList.remove("ready");
+    }
+
+    [...floorDots.children].forEach((dot, index) => {
+        dot.classList.toggle("active", index + 1 === currentFloor);
+    });
+}
+
+document.getElementById("previousFloor").addEventListener("click", () => {
+    if (currentFloor > 1) {
+        currentFloor--;
+        updateFloor();
+    }
+});
+
+document.getElementById("nextFloor").addEventListener("click", () => {
+    if (currentFloor < totalFloors) {
+        currentFloor++;
+        updateFloor();
+    }
+});
+
+createFloorDots();
+updateFloor();
+
+/* =========================================
+   AI BACKEND CONNECTION
+   Backend API will be connected separately.
+========================================= */
+
+async function requestAI(endpoint, payload, statusElement) {
+    statusElement.textContent = "Connecting to the AI design service...";
+
+    try {
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+            throw new Error("AI service request failed.");
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        console.error(error);
+
+        statusElement.textContent =
+            "AI service is not connected yet. Backend integration is required.";
+
+        return null;
+    }
+}
+
+/* =========================================
+   DISPLAY GENERATED DESIGNS
+========================================= */
+
+function applyAIResult(result) {
+    if (!result) return;
+
+    if (result.floors) {
+        Object.entries(result.floors).forEach(([key, value]) => {
+            const imageUrl = typeof value === "string"
+                ? value
+                : value.imageUrl;
+
+            if (imageUrl) {
+                designs[Number(key)] = imageUrl;
+            }
+        });
+    }
+
+    if (result.exterior) {
+        const imageUrl = typeof result.exterior === "string"
+            ? result.exterior
+            : result.exterior.imageUrl;
+
+        if (imageUrl) {
+            exteriorDesign = imageUrl;
+
+            const image = document.getElementById("exteriorImage");
+            image.src = imageUrl;
+            image.style.display = "block";
+
+            document.getElementById("exteriorEmpty").style.display = "none";
+        }
+    }
+
+    updateFloor();
+}
+
+/* =========================================
+   GENERATE COMPLETE HOME
+========================================= */
+
+document.getElementById("generateHome").addEventListener("click", async () => {
+    const button = document.getElementById("generateHome");
+    const status = document.getElementById("mainStatus");
+
+    button.disabled = true;
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Generating Home...';
+
+    const result = await requestAI("/api/design/generate", {
+        project,
+        totalFloors,
+        floorNames: Array.from(
+            { length: totalFloors },
+            (_, index) => getFloorName(index + 1)
+        ),
+        requestType: "complete-home",
+        existingDesigns: designs
+    }, status);
+
+    if (result) {
+        applyAIResult(result);
+        status.textContent = "Design results received.";
+    }
+
+    button.disabled = false;
+    button.innerHTML =
+        '<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Complete Home';
+});
+
+/* =========================================
+   REGENERATE CURRENT FLOOR
+========================================= */
+
+document.getElementById("regenerateFloor").addEventListener("click", async () => {
+    const status = document.getElementById("mainStatus");
+
+    floorLoader.style.display = "block";
+    emptyState.style.display = "none";
+    floorImage.style.display = "none";
+
+    const result = await requestAI("/api/design/regenerate-floor", {
+        project,
+        floorNumber: currentFloor,
+        floorName: getFloorName(currentFloor),
+        existingDesigns: designs,
+        approvedFloors: Array.from(approvedFloors)
+    }, status);
+
+    floorLoader.style.display = "none";
+
+    if (result && result.imageUrl) {
+        designs[currentFloor] = result.imageUrl;
+        approvedFloors.delete(currentFloor);
+        status.textContent = getFloorName(currentFloor) + " updated.";
+    }
+
+    updateFloor();
+});
+
+/* =========================================
+   APPROVE FLOOR
+========================================= */
+
+document.getElementById("approveFloor").addEventListener("click", () => {
+    if (!designs[currentFloor]) {
+        document.getElementById("mainStatus").textContent =
+            "Generate this floor before approving it.";
+        return;
+    }
+
+    approvedFloors.add(currentFloor);
+    updateFloor();
+
+    document.getElementById("mainStatus").textContent =
+        getFloorName(currentFloor) + " approved.";
+});
+
+/* =========================================
+   REDESIGN HOME
+========================================= */
+
+document.getElementById("redesignButton").addEventListener("click", async () => {
+    const instruction =
+        document.getElementById("redesignPrompt").value.trim();
+
+    const status = document.getElementById("redesignStatus");
+    const button = document.getElementById("redesignButton");
+
+    if (!instruction) {
+        status.textContent = "Please describe what you want to redesign.";
+        return;
+    }
+
+    button.disabled = true;
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Redesigning...';
+
+    const result = await requestAI("/api/design/redesign", {
+        project,
+        instruction,
+        currentFloor,
+        existingDesigns: designs,
+        approvedFloors: Array.from(approvedFloors),
+        exteriorDesign
+    }, status);
+
+    if (result) {
+        applyAIResult(result);
+        status.textContent = "Redesign results received.";
+    }
+
+    button.disabled = false;
+    button.innerHTML =
+        '<i class="fa-solid fa-pen-ruler"></i> Redesign Home';
+});
+
+/* =========================================
+   REGENERATE EXTERIOR
+========================================= */
+
+document.getElementById("regenerateExterior").addEventListener("click", async () => {
+    const status = document.getElementById("mainStatus");
+
+    if (!Object.keys(designs).length) {
+        status.textContent =
+            "Generate your floor designs before regenerating the exterior.";
+        return;
+    }
+
+    const result = await requestAI("/api/design/regenerate-exterior", {
+        project,
+        existingDesigns: designs,
+        approvedFloors: Array.from(approvedFloors),
+        previousExterior: exteriorDesign
+    }, status);
+
+    if (result && result.imageUrl) {
+        exteriorDesign = result.imageUrl;
+
+        const image = document.getElementById("exteriorImage");
+        image.src = result.imageUrl;
+        image.style.display = "block";
+
+        document.getElementById("exteriorEmpty").style.display = "none";
+        status.textContent = "Exterior design updated.";
+    }
+});
+
+/* =========================================
+   INITIAL VALIDATION
+========================================= */
+
+if (!project.plotSizeSqYards && !params.get("plot")) {
+    document.getElementById("mainStatus").textContent =
+        "Project details were not found. Please return to the estimator and submit your project again.";
+}
+
+</script>
+
+</body>
+</html>

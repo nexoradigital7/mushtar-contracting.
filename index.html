@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Mushtar Contracting provides residential, commercial and industrial construction solutions in Karachi, Pakistan.">
+<meta name="robots" content="index, follow">
+<title>Mushtar Contracting | Construction Solutions in Karachi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --brand: #c49a45;
+    --brand-dark: #a77c2e;
+    --ink: #171717;
+    --muted: #6d7178;
+    --surface: #f6f6f4;
+    --white: #fff;
+    --nav-height: 82px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 16px);
+}
+
+html.mobile-hero-locked,
+body.mobile-hero-locked {
+    overflow: hidden;
+    height: 100%;
+    overscroll-behavior: none;
+}
+
+body {
+    margin: 0;
+    padding-top: var(--nav-height);
+    overflow-x: hidden;
+    color: var(--ink);
+    background: var(--white);
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: "Manrope", sans-serif;
+}
+
+/* NAVIGATION - SAME AS ABOUT PAGE */
+.site-nav {
+    min-height: var(--nav-height);
+    padding: 12px 0;
+    background: rgba(255,255,255,.97) !important;
+    border-bottom: 1px solid rgba(0,0,0,.07);
+    box-shadow: 0 5px 24px rgba(0,0,0,.045);
+    z-index: 1030;
+}
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0;
+    color: var(--ink) !important;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.65px;
+    white-space: nowrap;
+}
+
+.navbar-brand img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.site-nav .navbar-nav {
+    align-items: center;
+    gap: 5px;
+}
+
+.site-nav .nav-link {
+    position: relative;
+    padding: 11px 13px !important;
+    color: #424242;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+.site-nav .nav-link::after {
+    position: absolute;
+    right: 13px;
+    bottom: 5px;
+    left: 13px;
+    height: 2px;
+    content: "";
+    background: var(--brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+    color: var(--brand-dark) !important;
+}
+
+.site-nav .nav-link:hover::after,
+.site-nav .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.nav-contact {
+    margin-left: 8px;
+    padding: 11px 19px !important;
+    color: #fff !important;
+    background: var(--ink);
+    border-radius: 4px;
+}
+
+.nav-contact::after {
+    display: none;
+}
+
+.nav-contact:hover {
+    color: #fff !important;
+    background: var(--brand-dark);
+}
+
+.navbar-toggler {
+    border-color: #ddd;
+    box-shadow: none !important;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    display: flex;
+    min-height: calc(100vh - var(--nav-height));
+    min-height: calc(100svh - var(--nav-height));
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 58px 20px;
+    color: #fff;
+    text-align: center;
+    isolation: isolate;
+    background: #252525 url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1800&auto=format&fit=crop") center 48% / cover no-repeat;
+}
+
+.hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background: linear-gradient(115deg, rgba(0,0,0,.82), rgba(0,0,0,.58) 55%, rgba(0,0,0,.72));
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.hero-logo {
+    display: block;
+    width: auto;
+    height: clamp(145px, 23vw, 285px);
+    max-width: min(78vw, 420px);
+    margin: 0 auto 20px;
+    object-fit: contain;
+}
+
+.hero-kicker {
+    margin: 0 0 13px;
+    color: #e6c783;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(29px, 5.2vw, 58px);
+    font-weight: 800;
+    letter-spacing: .5px;
+    line-height: 1.12;
+}
+
+.hero-rule {
+    width: 58px;
+    height: 3px;
+    margin: 22px auto 18px;
+    background: var(--brand);
+}
+
+.tagline {
+    max-width: 620px;
+    margin: 0 auto;
+    color: rgba(255,255,255,.88);
+    font-size: clamp(12px, 1.5vw, 15px);
+    font-weight: 500;
+    letter-spacing: 2.2px;
+    line-height: 1.8;
+}
+
+.hero-btn {
+    display: inline-flex;
+    min-height: 49px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 0 29px;
+    color: #171717;
+    background: var(--brand);
+    border: 1px solid var(--brand);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.hero-btn:hover, .hero-btn:focus-visible {
+    color: #111;
+    background: #d7b36b;
+    border-color: #d7b36b;
+}
+
+.hero-btn span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* GENERAL SECTIONS */
+.section {
+    padding: 96px 0;
+}
+
+.section-soft {
+    background: var(--surface);
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: 11px;
+    color: var(--brand-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(27px, 3.5vw, 39px);
+    font-weight: 800;
+    letter-spacing: -1.1px;
+    line-height: 1.2;
+}
+
+.section-description {
+    margin: 15px auto 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* SERVICE CARDS */
+.service-card {
+    position: relative;
+    display: flex;
+    height: 285px;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 27px;
+    color: #fff;
+    background-position: center;
+    background-size: cover;
+    border-radius: 7px;
+    isolation: isolate;
+    box-shadow: 0 12px 30px rgba(0,0,0,.09);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.service-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background: linear-gradient(0deg, rgba(0,0,0,.84), rgba(0,0,0,.04) 78%);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 36px rgba(0,0,0,.15);
+}
+
+.service-card span {
+    font-family: "Manrope", sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+
+.residential {
+    background-image: url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=900&auto=format&fit=crop");
+}
+
+.commercial {
+    background-image: url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=900&auto=format&fit=crop");
+}
+
+.industrial {
+    background-image: url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=900&auto=format&fit=crop");
+}
+
+/* PROJECTS */
+.project-card {
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.07);
+    border-radius: 7px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.045);
+}
+
+.project-img {
+    display: block;
+    width: 100%;
+    height: 255px;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.035);
+}
+
+.project-image-wrap {
+    overflow: hidden;
+}
+
+/* FEATURE CARDS */
+.feature-card {
+    height: 100%;
+    padding: 31px 22px;
+    background: #fff;
+    border: 1px solid #ecebea;
+    border-radius: 7px;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(196,154,69,.65);
+    box-shadow: 0 12px 28px rgba(0,0,0,.06);
+}
+
+.feature-number {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 19px;
+    color: var(--brand-dark);
+    background: #f7f1e6;
+    border-radius: 50%;
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.feature-card h3 {
+    margin: 0 0 10px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.feature-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* BUTTONS */
+.btn-dark-custom {
+    display: inline-flex;
+    min-height: 47px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 25px;
+    color: #fff;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.btn-dark-custom:hover, .btn-dark-custom:focus-visible {
+    color: #fff;
+    background: var(--brand-dark);
+    border-color: var(--brand-dark);
+}
+
+/* FOOTER */
+.footer {
+    padding: 57px 0 22px;
+    color: #fff;
+    background: #141414;
+}
+
+.footer-brand {
+    margin: 0 0 10px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.footer p {
+    margin: 0 0 8px;
+    color: #b7b7b7;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer-line {
+    height: 1px;
+    margin: 30px 0 19px;
+    background: rgba(255,255,255,.12);
+}
+
+.footer-copy {
+    color: #858585 !important;
+    font-size: 12px !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991.98px) {
+    :root {
+        --nav-height: 76px;
+    }
+
+    .site-nav .navbar-collapse {
+        padding: 9px 0 13px;
+        background: #fff;
+    }
+
+    .site-nav .navbar-nav {
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .site-nav .nav-link {
+        padding: 12px 10px !important;
+        text-align: center;
+    }
+
+    .site-nav .nav-link::after {
+        display: none;
+    }
+
+    .nav-contact {
+        margin: 7px 0 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .section {
+        padding: 69px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 34px;
+    }
+
+    .service-card {
+        height: 225px;
+    }
+
+    .project-img {
+        height: 220px;
+    }
+
+    .hero {
+        padding: 35px 17px;
+    }
+
+    .hero-logo {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    :root {
+        --nav-height: 72px;
+    }
+
+    .navbar-brand {
+        gap: 8px;
+        font-size: 16px;
+    }
+
+    .navbar-brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .navbar-toggler {
+        padding: 5px 8px;
+    }
+
+    .hero {
+        min-height: calc(100vh - var(--nav-height));
+        min-height: calc(100svh - var(--nav-height));
+        padding: 25px 16px;
+    }
+
+    .hero-logo {
+        height: 145px;
+        max-width: 72vw;
+        margin-bottom: 13px;
+    }
+
+    .hero-kicker {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        font-size: clamp(25px, 7vw, 32px);
+    }
+
+    .hero-rule {
+        margin: 17px auto 13px;
+    }
+
+    .tagline {
+        max-width: 310px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-btn {
+        min-height: 46px;
+        margin-top: 23px;
+        padding: 0 25px;
+    }
+
+    .section {
+        padding: 57px 0;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .section-description {
+        font-size: 13px;
+    }
+
+    .service-card {
+        height: 190px;
+        padding: 20px;
+    }
+
+    .service-card span {
+        font-size: 18px;
+    }
+
+    .project-img {
+        height: 185px;
+    }
+
+    .feature-card {
+        padding: 23px 15px;
+    }
+
+    .feature-card h3 {
+        font-size: 15px;
+    }
+
+    .feature-card p {
+        font-size: 12px;
+    }
+
+    .footer {
+        padding-top: 43px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top site-nav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html" aria-label="Mushtar Contracting home">
+            <img src="logo.jpg" alt="Mushtar Contracting logo" width="46" height="46">
+            <span>Mushtar Contracting</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="services.html">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="projects.html">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="estimate.html">Estimator</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-contact" href="contact.html">Contact Us</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+        <img src="logo1.jpg" class="hero-logo" alt="Mushtar Contracting" width="420" height="285">
+        <p class="hero-kicker">Construction • Engineering • Contracting</p>
+        <h1 id="hero-title">MUSHTAR CONTRACTING</h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p class="tagline">WHERE PERSPECTIVES TURN INTO REALITY</p>
+        <button class="btn hero-btn" type="button" onclick="scrollToServices()">
+            Explore <span aria-hidden="true">↓</span>
+        </button>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services-section" class="section" aria-labelledby="services-title">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-eyebrow">What We Do</span>
+            <h2 class="section-title" id="services-title">Our Services</h2>
+            <p class="section-description">Construction solutions for residential, commercial and industrial spaces.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="service-card residential">
+                    <span>Residential</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card commercial">
+                    <span>Commercial</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card industrial">
+                    <span>Industrial</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="services.html" class="btn-dark-custom">Explore All Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="section section-soft" aria-labelledby="projects-title">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-eyebrow">Our Work</span>
+            <h2 class="section-title" id="projects-title">Featured Projects</h2>
+            <p class="section-description">A look at construction and building environments related to our field.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="project-card">
+                    <div class="project-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=900&auto=format&fit=crop"
+                            class="project-img" alt="Modern architectural building" loading="lazy" decoding="async" width="900" height="600">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="project-card">
+                    <div class="project-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=900&auto=format&fit=crop"
+                            class="project-img" alt="Modern commercial building exterior" loading="lazy" decoding="async" width="900" height="600">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="project-card">
+                    <div class="project-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=900&auto=format&fit=crop"
+                            class="project-img" alt="Construction site" loading="lazy" decoding="async" width="900" height="600">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="projects.html" class="btn-dark-custom">View All Projects</a>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section" aria-labelledby="why-title">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-eyebrow">Our Commitment</span>
+            <h2 class="section-title" id="why-title">Why Choose Us</h2>
+            <p class="section-description">A focused approach to delivering dependable construction solutions.</p>
+        </div>
+
+        <div class="row text-center g-4">
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <span class="feature-number">01</span>
+                    <h3>Quality</h3>
+                    <p>Attention to quality at every stage of the work.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <span class="feature-number">02</span>
+                    <h3>Experience</h3>
+                    <p>A skilled team focused on practical solutions.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <span class="feature-number">03</span>
+                    <h3>On-Time</h3>
+                    <p>Careful planning to support timely delivery.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <span class="feature-number">04</span>
+                    <h3>Safety</h3>
+                    <p>Keeping site safety in focus throughout the project.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer text-center">
+    <div class="container">
+        <h2 class="footer-brand">Mushtar Contracting</h2>
+        <p>Professional Construction Solutions</p>
+        <p>Karachi, Pakistan</p>
+        <div class="footer-line"></div>
+        <p class="footer-copy">© <span id="currentYear">2026</span> Mushtar Contracting. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+/* On mobile, keep visitors on the hero until they choose to explore. */
+const mobileHeroQuery = window.matchMedia("(max-width: 768px)");
+
+function setHeroScrollLock() {
+    const shouldLock = mobileHeroQuery.matches && !sessionStorage.getItem("mushtarHeroExplored");
+    document.documentElement.classList.toggle("mobile-hero-locked", shouldLock);
+    document.body.classList.toggle("mobile-hero-locked", shouldLock);
+}
+
+function scrollToServices() {
+    sessionStorage.setItem("mushtarHeroExplored", "true");
+    document.documentElement.classList.remove("mobile-hero-locked");
+    document.body.classList.remove("mobile-hero-locked");
+
+    document.getElementById("services-section").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+    });
+}
+
+setHeroScrollLock();
+mobileHeroQuery.addEventListener?.("change", setHeroScrollLock);
+
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+/* Close the mobile navigation after a page link is selected. */
+document.querySelectorAll("#navMenu .nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+        const menu = document.getElementById("navMenu");
+
+        if (menu.classList.contains("show") && window.bootstrap) {
+            bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+    });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+
+</body>
+</html>

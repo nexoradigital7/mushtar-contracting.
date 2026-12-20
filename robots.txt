@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nexoradigital7.github.io/Mushtar-Contracting/sitemap.xml
