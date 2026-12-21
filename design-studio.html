@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -935,13 +934,14 @@ footer {
 <footer>
     © 2026 Mushtar Contracting. All Rights Reserved.
 </footer>
-
 <script>
 /* =========================================
-   PROJECT DATA
+   MUSHTAR CONTRACTING - AI DESIGN STUDIO
 ========================================= */
 
-const params = new URLSearchParams(window.location.search);
+const API_BASE = "https://mushtar-ai-studio.mushtarcontracting.workers.dev/";
+
+const params = new URLSearchParams(location.search);
 
 let project = null;
 
@@ -949,46 +949,14 @@ try {
     project = JSON.parse(
         sessionStorage.getItem("mushtarHomeDesignProject")
     );
-} catch (error) {
-    console.error("Unable to read saved project:", error);
-}
-
-/*
-   Estimate page stores floors as a number:
-   Ground Floor = 1
-   Ground + 1 = 2
-   Ground + 2 = 3
-   Ground + 3 = 4
-   Ground + 4 = 5
-
-   URL fallback is also supported.
-*/
-
-function getFloorCount(value) {
-    if (value === undefined || value === null || value === "") {
-        return 1;
-    }
-
-    const text = String(value).trim().toLowerCase();
-
-    if (text.includes("+")) {
-        const match = text.match(/\+\s*(\d+)/);
-        if (match) return Math.max(1, Number(match[1]) + 1);
-    }
-
-    const number = Number(text);
-
-    if (Number.isFinite(number) && number >= 1) {
-        return Math.floor(number);
-    }
-
-    return 1;
+} catch (e) {
+    console.error(e);
 }
 
 if (!project) {
     project = {
         plotSizeSqYards: Number(params.get("plot")) || 0,
-        floors: getFloorCount(params.get("floors")),
+        floors: Number(params.get("floors")) || 1,
         constructionType: params.get("type") || "",
         finishing: params.get("finish") || "",
         coveredAreaSqFt: Number(params.get("area")) || 0,
@@ -996,10 +964,12 @@ if (!project) {
     };
 }
 
-const totalFloors = getFloorCount(
-    project.floors ?? params.get("floors")
-);
+function getFloorCount(value) {
+    const n = Number(value) || 1;
+    return Math.min(5, Math.max(1, Math.floor(n)));
+}
 
+const totalFloors = getFloorCount(project.floors);
 project.floors = totalFloors;
 
 const floorNames = [
@@ -1007,79 +977,45 @@ const floorNames = [
     "First Floor",
     "Second Floor",
     "Third Floor",
-    "Fourth Floor",
-    "Fifth Floor",
-    "Sixth Floor",
-    "Seventh Floor",
-    "Eighth Floor",
-    "Ninth Floor",
-    "Tenth Floor"
+    "Fourth Floor"
 ];
 
-function getFloorName(number) {
-    return floorNames[number - 1] || ("Floor " + number);
-}
-
-function formatNumber(value) {
-    return Number(value || 0).toLocaleString("en-US");
-}
-
-function formatConstruction(value) {
-    const names = {
-        complete: "Complete Construction",
-        grey: "Grey Structure Only"
-    };
-    return names[value] || value || "--";
-}
-
-/* =========================================
-   DISPLAY PROJECT INFORMATION
-========================================= */
+const getFloorName = n => floorNames[n - 1];
 
 const rooms = Array.isArray(project.rooms) ? project.rooms : [];
 
-const totalRooms = rooms.reduce((sum, room) => {
-    return sum + Number(room.quantity || 0);
-}, 0);
+const totalRooms = rooms.reduce(
+    (sum, room) => sum + Number(room.quantity || 0), 0
+);
 
-document.getElementById("plotValue").textContent =
-    formatNumber(project.plotSizeSqYards) + " Sq. Yards";
+const formatNumber = n =>
+    Number(n || 0).toLocaleString("en-US");
 
-document.getElementById("floorValue").textContent =
-    "Ground + " + (totalFloors - 1);
+/* PROJECT INFORMATION */
 
-document.getElementById("typeValue").textContent =
-    formatConstruction(project.constructionType);
+const setText = (id, value) => {
+    document.getElementById(id).textContent = value;
+};
 
-document.getElementById("finishValue").textContent =
-    project.finishing || "--";
+setText("plotValue", formatNumber(project.plotSizeSqYards) + " Sq. Yards");
+setText("floorValue", "Ground + " + (totalFloors - 1));
+setText("typeValue", project.constructionType || "--");
+setText("finishValue", project.finishing || "--");
+setText("areaValue", formatNumber(project.coveredAreaSqFt) + " Sq. Ft.");
 
-document.getElementById("areaValue").textContent =
-    formatNumber(project.coveredAreaSqFt) + " Sq. Ft.";
+setText("sidePlot", formatNumber(project.plotSizeSqYards) + " Sq. Yards");
+setText("sideFloors", totalFloors + " Floors");
+setText("sideRooms", totalRooms + " Spaces");
+setText("sideArea", formatNumber(project.coveredAreaSqFt) + " Sq. Ft.");
 
-document.getElementById("sidePlot").textContent =
-    formatNumber(project.plotSizeSqYards) + " Sq. Yards";
+setText(
+    "roomDetails",
+    rooms.length
+        ? rooms.map(r => `${r.name || r.type}: ${r.quantity}`).join(" • ")
+        : "No room details available."
+);
 
-document.getElementById("sideFloors").textContent =
-    totalFloors + " Floors";
-
-document.getElementById("sideRooms").textContent =
-    totalRooms + " Spaces";
-
-document.getElementById("sideArea").textContent =
-    formatNumber(project.coveredAreaSqFt) + " Sq. Ft.";
-
-const roomDetails = document.getElementById("roomDetails");
-
-if (rooms.length) {
-    roomDetails.textContent = rooms.map(room =>
-        `${room.name || room.type}: ${room.quantity}`
-    ).join(" • ");
-}
-
-/* =========================================
-   FLOOR NAVIGATION
-========================================= */
+/* DESIGN DATA */
 
 let currentFloor = 1;
 let designs = {};
@@ -1091,6 +1027,8 @@ const emptyState = document.getElementById("emptyState");
 const floorLoader = document.getElementById("floorLoader");
 const floorDots = document.getElementById("floorDots");
 
+/* FLOOR NAVIGATION */
+
 function createFloorDots() {
     floorDots.innerHTML = "";
 
@@ -1099,13 +1037,12 @@ function createFloorDots() {
 
         dot.type = "button";
         dot.className = "floor-dot";
-        dot.title = getFloorName(i);
         dot.setAttribute("aria-label", getFloorName(i));
 
-        dot.addEventListener("click", () => {
+        dot.onclick = () => {
             currentFloor = i;
             updateFloor();
-        });
+        };
 
         floorDots.appendChild(dot);
     }
@@ -1114,71 +1051,77 @@ function createFloorDots() {
 function updateFloor() {
     const name = getFloorName(currentFloor);
 
-    document.getElementById("floorName").textContent = name;
-    document.getElementById("floorCounter").textContent =
-        `Floor ${currentFloor} of ${totalFloors}`;
+    setText("floorName", name);
+    setText("floorCounter", `Floor ${currentFloor} of ${totalFloors}`);
+    setText("viewTitle", name + " Design");
 
-    document.getElementById("viewTitle").textContent =
-        name + " Design";
+    document.getElementById("previousFloor").disabled =
+        currentFloor === 1;
 
-    const previous = document.getElementById("previousFloor");
-    const next = document.getElementById("nextFloor");
+    document.getElementById("nextFloor").disabled =
+        currentFloor === totalFloors;
 
-    previous.disabled = currentFloor === 1;
-    next.disabled = currentFloor === totalFloors;
+    const status = document.getElementById("designStatus");
 
     if (designs[currentFloor]) {
         floorImage.src = designs[currentFloor];
         floorImage.style.display = "block";
         emptyState.style.display = "none";
 
-        const status = document.getElementById("designStatus");
         status.textContent = approvedFloors.has(currentFloor)
             ? "APPROVED"
             : "GENERATED";
-        status.classList.add("ready");
 
+        status.classList.add("ready");
     } else {
         floorImage.style.display = "none";
         emptyState.style.display = "block";
 
-        const status = document.getElementById("designStatus");
         status.textContent = "NOT GENERATED";
         status.classList.remove("ready");
     }
 
     [...floorDots.children].forEach((dot, index) => {
-        dot.classList.toggle("active", index + 1 === currentFloor);
+        dot.classList.toggle(
+            "active",
+            index + 1 === currentFloor
+        );
     });
 }
 
-document.getElementById("previousFloor").addEventListener("click", () => {
+document.getElementById("previousFloor").onclick = () => {
     if (currentFloor > 1) {
         currentFloor--;
         updateFloor();
     }
-});
+};
 
-document.getElementById("nextFloor").addEventListener("click", () => {
+document.getElementById("nextFloor").onclick = () => {
     if (currentFloor < totalFloors) {
         currentFloor++;
         updateFloor();
     }
-});
+};
 
 createFloorDots();
 updateFloor();
 
-/* =========================================
-   AI BACKEND CONNECTION
-   Backend API will be connected separately.
-========================================= */
+/* AI BACKEND CONNECTION */
 
 async function requestAI(endpoint, payload, statusElement) {
-    statusElement.textContent = "Connecting to the AI design service...";
+    if (
+        API_BASE.includes("YOUR-WORKER-URL") ||
+        !API_BASE.startsWith("https://")
+    ) {
+        statusElement.textContent =
+            "Please configure your Cloudflare Worker URL first.";
+        return null;
+    }
+
+    statusElement.textContent = "Connecting to AI design service...";
 
     try {
-        const response = await fetch(endpoint, {
+        const response = await fetch(API_BASE + endpoint, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -1186,146 +1129,150 @@ async function requestAI(endpoint, payload, statusElement) {
             body: JSON.stringify(payload)
         });
 
+        const result = await response.json();
+
         if (!response.ok) {
-            throw new Error("AI service request failed.");
+            throw new Error(result.error || "AI generation failed.");
         }
 
-        return await response.json();
+        return result;
 
     } catch (error) {
-        console.error(error);
-
-        statusElement.textContent =
-            "AI service is not connected yet. Backend integration is required.";
-
+        console.error("AI Error:", error);
+        statusElement.textContent = error.message;
         return null;
     }
 }
 
-/* =========================================
-   DISPLAY GENERATED DESIGNS
-========================================= */
+/* APPLY GENERATED RESULTS */
 
 function applyAIResult(result) {
     if (!result) return;
 
     if (result.floors) {
         Object.entries(result.floors).forEach(([key, value]) => {
-            const imageUrl = typeof value === "string"
-                ? value
-                : value.imageUrl;
+            const imageUrl =
+                typeof value === "string"
+                    ? value
+                    : value.dataURI || value.imageUrl;
 
             if (imageUrl) {
                 designs[Number(key)] = imageUrl;
+                approvedFloors.delete(Number(key));
             }
         });
     }
 
+    if (result.imageUrl && result.floorNumber) {
+        designs[Number(result.floorNumber)] = result.imageUrl;
+        approvedFloors.delete(Number(result.floorNumber));
+    }
+
     if (result.exterior) {
-        const imageUrl = typeof result.exterior === "string"
-            ? result.exterior
-            : result.exterior.imageUrl;
+        exteriorDesign =
+            typeof result.exterior === "string"
+                ? result.exterior
+                : result.exterior.dataURI || result.exterior.imageUrl;
+    }
 
-        if (imageUrl) {
-            exteriorDesign = imageUrl;
-
-            const image = document.getElementById("exteriorImage");
-            image.src = imageUrl;
-            image.style.display = "block";
-
-            document.getElementById("exteriorEmpty").style.display = "none";
-        }
+    if (exteriorDesign) {
+        const image = document.getElementById("exteriorImage");
+        image.src = exteriorDesign;
+        image.style.display = "block";
+        document.getElementById("exteriorEmpty").style.display = "none";
     }
 
     updateFloor();
 }
 
-/* =========================================
-   GENERATE COMPLETE HOME
-========================================= */
+/* GENERATE COMPLETE HOME */
 
-document.getElementById("generateHome").addEventListener("click", async () => {
+document.getElementById("generateHome").onclick = async () => {
     const button = document.getElementById("generateHome");
     const status = document.getElementById("mainStatus");
 
     button.disabled = true;
-    button.innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i> Generating Home...';
+    button.textContent = "Generating...";
 
-    const result = await requestAI("/api/design/generate", {
-        project,
-        totalFloors,
-        floorNames: Array.from(
-            { length: totalFloors },
-            (_, index) => getFloorName(index + 1)
-        ),
-        requestType: "complete-home",
-        existingDesigns: designs
-    }, status);
+    const result = await requestAI(
+        "/api/design/generate",
+        {
+            project,
+            totalFloors,
+            requestType: "complete-home"
+        },
+        status
+    );
 
     if (result) {
         applyAIResult(result);
-        status.textContent = "Design results received.";
+
+        status.textContent =
+            result.message || "Home design generation completed.";
+
+        if (Object.keys(result.floors || {}).length) {
+            currentFloor = Number(
+                Object.keys(result.floors)[0]
+            );
+            updateFloor();
+        }
     }
 
     button.disabled = false;
     button.innerHTML =
         '<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Complete Home';
-});
+};
 
-/* =========================================
-   REGENERATE CURRENT FLOOR
-========================================= */
+/* REGENERATE CURRENT FLOOR */
 
-document.getElementById("regenerateFloor").addEventListener("click", async () => {
+document.getElementById("regenerateFloor").onclick = async () => {
     const status = document.getElementById("mainStatus");
 
     floorLoader.style.display = "block";
     emptyState.style.display = "none";
     floorImage.style.display = "none";
 
-    const result = await requestAI("/api/design/regenerate-floor", {
-        project,
-        floorNumber: currentFloor,
-        floorName: getFloorName(currentFloor),
-        existingDesigns: designs,
-        approvedFloors: Array.from(approvedFloors)
-    }, status);
+    const result = await requestAI(
+        "/api/design/regenerate-floor",
+        {
+            project,
+            floorNumber: currentFloor,
+            floorName: getFloorName(currentFloor),
+            existingDesigns: Object.keys(designs),
+            approvedFloors: [...approvedFloors]
+        },
+        status
+    );
 
     floorLoader.style.display = "none";
 
-    if (result && result.imageUrl) {
-        designs[currentFloor] = result.imageUrl;
-        approvedFloors.delete(currentFloor);
-        status.textContent = getFloorName(currentFloor) + " updated.";
+    if (result) {
+        applyAIResult(result);
+        status.textContent = result.message || "Floor regenerated.";
     }
 
     updateFloor();
-});
+};
 
-/* =========================================
-   APPROVE FLOOR
-========================================= */
+/* APPROVE FLOOR */
 
-document.getElementById("approveFloor").addEventListener("click", () => {
+document.getElementById("approveFloor").onclick = () => {
+    const status = document.getElementById("mainStatus");
+
     if (!designs[currentFloor]) {
-        document.getElementById("mainStatus").textContent =
-            "Generate this floor before approving it.";
+        status.textContent = "Generate this floor before approving it.";
         return;
     }
 
     approvedFloors.add(currentFloor);
     updateFloor();
 
-    document.getElementById("mainStatus").textContent =
-        getFloorName(currentFloor) + " approved.";
-});
+    status.textContent = getFloorName(currentFloor) + " approved.";
+};
 
-/* =========================================
-   REDESIGN HOME
-========================================= */
+/* REDESIGN */
 
-document.getElementById("redesignButton").addEventListener("click", async () => {
+document.getElementById("redesignButton").onclick = async () => {
     const instruction =
         document.getElementById("redesignPrompt").value.trim();
 
@@ -1333,75 +1280,76 @@ document.getElementById("redesignButton").addEventListener("click", async () => 
     const button = document.getElementById("redesignButton");
 
     if (!instruction) {
-        status.textContent = "Please describe what you want to redesign.";
+        status.textContent = "Please enter your redesign instructions.";
         return;
     }
 
     button.disabled = true;
-    button.innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i> Redesigning...';
+    button.textContent = "Redesigning...";
 
-    const result = await requestAI("/api/design/redesign", {
-        project,
-        instruction,
-        currentFloor,
-        existingDesigns: designs,
-        approvedFloors: Array.from(approvedFloors),
-        exteriorDesign
-    }, status);
+    const result = await requestAI(
+        "/api/design/redesign",
+        {
+            project,
+            instruction,
+            currentFloor,
+            floorName: getFloorName(currentFloor),
+            approvedFloors: [...approvedFloors]
+        },
+        status
+    );
 
     if (result) {
         applyAIResult(result);
-        status.textContent = "Redesign results received.";
+        status.textContent = result.message || "Redesign completed.";
     }
 
     button.disabled = false;
     button.innerHTML =
         '<i class="fa-solid fa-pen-ruler"></i> Redesign Home';
-});
+};
 
-/* =========================================
-   REGENERATE EXTERIOR
-========================================= */
+/* REGENERATE EXTERIOR */
 
-document.getElementById("regenerateExterior").addEventListener("click", async () => {
+document.getElementById("regenerateExterior").onclick = async () => {
     const status = document.getElementById("mainStatus");
+    const button = document.getElementById("regenerateExterior");
+
+    button.disabled = true;
 
     if (!Object.keys(designs).length) {
         status.textContent =
-            "Generate your floor designs before regenerating the exterior.";
+            "Generate at least one floor before generating the exterior.";
+        button.disabled = false;
         return;
     }
 
-    const result = await requestAI("/api/design/regenerate-exterior", {
-        project,
-        existingDesigns: designs,
-        approvedFloors: Array.from(approvedFloors),
-        previousExterior: exteriorDesign
-    }, status);
+    const result = await requestAI(
+        "/api/design/regenerate-exterior",
+        {
+            project,
+            existingDesigns: Object.keys(designs),
+            approvedFloors: [...approvedFloors]
+        },
+        status
+    );
 
-    if (result && result.imageUrl) {
-        exteriorDesign = result.imageUrl;
-
-        const image = document.getElementById("exteriorImage");
-        image.src = result.imageUrl;
-        image.style.display = "block";
-
-        document.getElementById("exteriorEmpty").style.display = "none";
-        status.textContent = "Exterior design updated.";
+    if (result) {
+        applyAIResult(result);
+        status.textContent = result.message || "Exterior regenerated.";
     }
-});
 
-/* =========================================
-   INITIAL VALIDATION
-========================================= */
+    button.disabled = false;
+};
 
-if (!project.plotSizeSqYards && !params.get("plot")) {
-    document.getElementById("mainStatus").textContent =
-        "Project details were not found. Please return to the estimator and submit your project again.";
+/* INITIAL VALIDATION */
+
+if (!project.plotSizeSqYards) {
+    setText(
+        "mainStatus",
+        "Please submit your project details through the estimate page."
+    );
 }
-
 </script>
-
 </body>
 </html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Explore completed construction projects by Mushtar Contracting in Karachi, including healthcare, commercial, institutional and residential developments.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<title>Projects | Mushtar Contracting</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #c49a45;
+    --gold-dark: #a77c2e;
+    --ink: #171717;
+    --muted: #70747b;
+    --soft: #f6f6f4;
+    --nav-height: 82px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 18px); }
+body {
+    margin: 0;
+    padding-top: var(--nav-height);
+    overflow-x: hidden;
+    color: var(--ink);
+    background: #fff;
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,h5,.navbar-brand { font-family: "Manrope", sans-serif; }
+
+/* SHARED NAVIGATION — MATCHES ABOUT / SERVICES */
+.site-nav {
+    min-height: var(--nav-height);
+    padding: 12px 0;
+    background: rgba(255,255,255,.98) !important;
+    border-bottom: 1px solid rgba(0,0,0,.07);
+    box-shadow: 0 5px 24px rgba(0,0,0,.045);
+    z-index: 1030;
+}
+.site-nav .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0;
+    padding: 0;
+    color: var(--ink) !important;
+    font-family: "Manrope", sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.65px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.site-nav .navbar-brand img {
+    display: block;
+    flex: 0 0 46px;
+    width: 46px !important;
+    height: 46px !important;
+    max-width: none;
+    object-fit: contain;
+}
+.site-nav .navbar-nav { align-items: center; gap: 5px; }
+.site-nav .nav-link {
+    position: relative;
+    padding: 11px 13px !important;
+    color: #424242;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+.site-nav .nav-link::after {
+    position: absolute;
+    right: 13px;
+    bottom: 5px;
+    left: 13px;
+    height: 2px;
+    content: "";
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease;
+}
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active { color: var(--gold-dark) !important; }
+.site-nav .nav-link:hover::after,
+.site-nav .nav-link.active::after { transform: scaleX(1); }
+.site-nav .nav-contact {
+    margin-left: 8px;
+    padding: 11px 19px !important;
+    color: #fff !important;
+    background: var(--ink);
+    border-radius: 4px;
+}
+.site-nav .nav-contact::after { display: none; }
+.site-nav .nav-contact:hover,
+.site-nav .nav-contact:focus {
+    color: #fff !important;
+    background: var(--gold-dark);
+}
+.site-nav .navbar-toggler { border-color: #ddd; box-shadow: none !important; }
+
+/* HERO */
+.page-hero {
+    position: relative;
+    display: flex;
+    min-height: 355px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 70px 18px;
+    color: #fff;
+    text-align: center;
+    isolation: isolate;
+    background: #252525 url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop") center 48% / cover no-repeat;
+}
+.page-hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background: linear-gradient(115deg, rgba(0,0,0,.86), rgba(0,0,0,.62) 55%, rgba(0,0,0,.78));
+}
+.hero-content { max-width: 820px; margin: auto; }
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #e6c783;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.page-hero h1 {
+    margin: 0;
+    font-size: clamp(33px, 5vw, 55px);
+    font-weight: 800;
+    letter-spacing: -.9px;
+    line-height: 1.15;
+}
+.hero-divider { width: 58px; height: 3px; margin: 21px auto 16px; background: var(--gold); }
+.page-hero p { margin: 0 auto; color: rgba(255,255,255,.88); font-size: 14px; line-height: 1.8; }
+
+/* PROJECT SECTION */
+.section { padding: 78px 0 88px; }
+.section-heading { max-width: 720px; margin: 0 auto 42px; text-align: center; }
+.section-kicker {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--gold-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+}
+.section-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(27px, 3.6vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+.section-heading p { margin: 13px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+/* PROJECT CARDS */
+.project-card {
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e9e7e2;
+    border-radius: 6px;
+    box-shadow: 0 9px 28px rgba(0,0,0,.045);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+.project-card:hover { transform: translateY(-4px); box-shadow: 0 15px 34px rgba(0,0,0,.09); }
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    overflow: hidden;
+    background: #eceae6;
+}
+.gallery-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 172px;
+    padding: 0;
+    overflow: hidden;
+    background: #e7e5e0;
+    border: 0;
+    cursor: default;
+}
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease, filter .3s ease;
+}
+.gallery-item:hover img { transform: scale(1.025); }
+.gallery-item:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; z-index: 1; }
+.project-info { padding: 23px 22px 25px; }
+.project-info h3 {
+    margin: 0 0 17px;
+    color: #202020;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.45;
+}
+.project-info h3::after {
+    display: block;
+    width: 42px;
+    height: 3px;
+    margin-top: 11px;
+    content: "";
+    background: var(--gold);
+    border-radius: 4px;
+}
+.project-meta { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.project-meta li {
+    display: grid;
+    grid-template-columns: 17px minmax(0,1fr);
+    align-items: start;
+    gap: 9px;
+    color: #686b70;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.meta-mark {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 6px 0 0 4px;
+    background: var(--gold);
+    border-radius: 50%;
+}
+.project-meta strong { color: #303030; font-weight: 700; }
+
+/* PROJECT CTA */
+.project-cta {
+    margin-top: 58px;
+    padding: 42px;
+    color: #fff;
+    background: var(--ink);
+    border-left: 4px solid var(--gold);
+    border-radius: 5px;
+}
+.project-cta h2 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+.project-cta p { margin: 0; color: #c7c7c7; font-size: 14px; line-height: 1.8; }
+.cta-button {
+    display: inline-flex;
+    min-height: 45px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 22px;
+    color: #171717;
+    background: #d6b36c;
+    border: 1px solid #d6b36c;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color .2s ease, background .2s ease;
+    white-space: nowrap;
+}
+.cta-button:hover { color: #fff; background: transparent; }
+
+/* FOOTER */
+.site-footer { padding: 46px 0 24px; color: #fff; background: #111; text-align: center; }
+.footer-brand { margin: 0 0 9px; font-size: 19px; font-weight: 800; }
+.footer-tagline { margin: 0 0 8px; color: #c7c7c7; font-size: 13px; }
+.footer-location { margin: 0; color: #999; font-size: 12px; }
+.footer-bottom { margin-top: 27px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.12); color: #929292; font-size: 11px; }
+
+@media (max-width: 991px) {
+    .site-nav .navbar-nav { align-items: stretch; gap: 0; padding: 12px 0 5px; }
+    .site-nav .nav-link { padding: 11px 14px !important; text-align: center; }
+    .site-nav .nav-link::after { display: none; }
+    .site-nav .nav-link.active { background: #f8f4eb; border-radius: 4px; }
+    .site-nav .nav-contact { margin: 7px 0 0; }
+}
+@media (max-width: 767px) {
+    .section { padding: 61px 0 68px; }
+    .page-hero { min-height: 310px; padding: 60px 18px; }
+    .gallery-item { height: 155px; }
+    .project-cta { padding: 34px 27px; }
+}
+@media (max-width: 575px) {
+    :root { --nav-height: 74px; }
+    .site-nav .navbar-brand { gap: 8px; font-size: 16px; }
+    .site-nav .navbar-brand img {
+        flex-basis: 41px;
+        width: 41px !important;
+        height: 41px !important;
+    }
+    .page-hero { min-height: 280px; }
+    .page-hero p { font-size: 12px; }
+    .section { padding: 51px 0 58px; }
+    .section-heading { margin-bottom: 30px; }
+    .gallery-item { height: 137px; }
+    .project-info { padding: 19px 17px 21px; }
+    .project-info h3 { font-size: 17px; }
+    .project-cta { margin-top: 38px; padding: 29px 22px; }
+    .cta-button { width: 100%; margin-top: 19px; }
+    .site-footer { padding: 36px 12px 21px; }
+}
+@media (max-width: 380px) {
+    .gallery-item { height: 118px; }
+    .project-info { padding-right: 14px; padding-left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top site-nav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html" aria-label="Mushtar Contracting home">
+            <img src="logo.jpg" alt="Mushtar Contracting logo" width="46" height="46">
+            <span>Mushtar Contracting</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="projects.html">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="estimate.html">Estimator</a></li>
+                <li class="nav-item"><a class="nav-link nav-contact" href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="page-hero">
+    <div class="hero-content">
+        <span class="eyebrow">Our Work &amp; Experience</span>
+        <h1>Our Projects</h1>
+        <div class="hero-divider"></div>
+        <p>Delivering quality construction across multiple sectors through thoughtful planning and professional execution.</p>
+    </div>
+</header>
+
+<main>
+<section class="section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-kicker">Our Portfolio</span>
+            <h2>Featured Projects</h2>
+            <p>A selection of construction projects and developments associated with our portfolio.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="d1.jpg" alt="Dental Clinic project 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="d2.jpg" alt="Dental Clinic project 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="d3.jpg" alt="Dental Clinic project 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="d4.jpg" alt="Dental Clinic project 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Dental Clinic</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Zavia Architecture</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Client:</strong> Dental Clinic</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="k1.jpg" alt="Tabba Kidney Institute 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="k2.jpg" alt="Tabba Kidney Institute 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="k3.jpg" alt="Tabba Kidney Institute 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="k4.jpg" alt="Tabba Kidney Institute 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Tabba Kidney Institute</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Zavia Architecture</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Location:</strong> Nazimabad, Karachi</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Area:</strong> 35,000 Sft</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="mb1.jpg" alt="Meezan Bank Head Office 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="mb2.jpg" alt="Meezan Bank Head Office 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="mb3.jpg" alt="Meezan Bank Head Office 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="mb4.jpg" alt="Meezan Bank Head Office 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Meezan Bank Head Office</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Arshad Shahid Abdullah Pvt Ltd</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Location:</strong> SITE Area, Karachi</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Area:</strong> 250,000 Sft</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="h1.jpg" alt="Tabba Heart Institute 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="h2.jpg" alt="Tabba Heart Institute 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="h3.jpg" alt="Tabba Heart Institute 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="h4.jpg" alt="Tabba Heart Institute 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Tabba Heart Institute</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Arshad Shahid Abdullah Pvt Ltd</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Location:</strong> Azizabad, Karachi</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Area:</strong> 150,000 Sft</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="a1.jpg" alt="Atlas Honda Institute 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="a2.jpg" alt="Atlas Honda Institute 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="a3.jpg" alt="Atlas Honda Institute 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="a4.jpg" alt="Atlas Honda Institute 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Atlas Honda Institute</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Hafiz Sher Ali Architects</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Location:</strong> SITE Area, Karachi</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="kk1.jpg" alt="Khursheed Khan Associate 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="kk2.jpg" alt="Khursheed Khan Associate 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="kk3.jpg" alt="Khursheed Khan Associate 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="kk4.jpg" alt="Khursheed Khan Associate 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Khursheed Khan Associate</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Zavia Architecture</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Client:</strong> Khursheed Khan</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="s1.jpg" alt="Humayun M Siddiqui Residence 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="s2.jpg" alt="Humayun M Siddiqui Residence 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="s3.jpg" alt="Humayun M Siddiqui Residence 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="s4.jpg" alt="Humayun M Siddiqui Residence 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Humayun M. Siddiqui Residence</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Zavia Architecture</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Location:</strong> DHA Phase 8, Karachi</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Area:</strong> 4,200 Sft</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="b1.jpg" alt="Bait Ul Sukoon Cancer Hospital 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="b2.jpg" alt="Bait Ul Sukoon Cancer Hospital 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="b3.jpg" alt="Bait Ul Sukoon Cancer Hospital 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="b4.jpg" alt="Bait Ul Sukoon Cancer Hospital 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Bait Ul Sukoon Cancer Hospital</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Yousuf Associates</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Location:</strong> Hill Park, Karachi</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="m1.jpg" alt="Muzaffar Ali Khan Residence 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="m2.jpg" alt="Muzaffar Ali Khan Residence 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="m3.jpg" alt="Muzaffar Ali Khan Residence 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="m4.jpg" alt="Muzaffar Ali Khan Residence 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Muzaffar Ali Khan Residence</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Bilgrami Architects</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Client:</strong> Muzaffar Ali Khan</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Area:</strong> 500 Syd</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-gallery">
+                        <div class="gallery-item"><img src="f1.jpg" alt="Fatima Shehzad Residency 1" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="f2.jpg" alt="Fatima Shehzad Residency 2" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="f3.jpg" alt="Fatima Shehzad Residency 3" loading="lazy" decoding="async"></div>
+                        <div class="gallery-item"><img src="f4.jpg" alt="Fatima Shehzad Residency 4" loading="lazy" decoding="async"></div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Fatima Shehzad Residency</h3>
+                        <ul class="project-meta">
+                            <li><span class="meta-mark"></span><span><strong>Architect:</strong> Zavia Architecture</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Location:</strong> DHA, Karachi</span></li>
+                            <li><span class="meta-mark"></span><span><strong>Client:</strong> Miss Fatima Shehzad</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div class="project-cta">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="section-kicker" style="color:#e6c783;">Have a Project in Mind?</span>
+                    <h2>Let's Discuss Your Requirements</h2>
+                    <p>Get in touch with Mushtar Contracting to discuss your construction needs and project scope.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a class="cta-button" href="contact.html">Contact Our Team</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+
+<footer class="site-footer">
+    <div class="container">
+        <h2 class="footer-brand">Mushtar Contracting</h2>
+        <p class="footer-tagline">Professional Construction Solutions</p>
+        <p class="footer-location">Karachi, Pakistan</p>
+        <div class="footer-bottom">&copy; <span id="currentYear">2026</span> Mushtar Contracting. All Rights Reserved.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script>
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
